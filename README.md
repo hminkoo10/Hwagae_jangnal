@@ -26,10 +26,9 @@ ml/
   ...            Walmart 자료로 학습한 TFT와 평가 코드
 ops/        Ubuntu 배포 스크립트, systemd·Nginx 설정, TFT 워커
 scripts/    로컬 설정, 모바일 빌드·아이콘 생성, 시연 자료 생성
-docs/       운영·모델·배포 문서
 ```
 
-API는 Python 3.14 환경에서 실행하고, TFT는 별도 Python 3.11 프로세스(`ops/tft_worker.py`)에서 CPU로 추론합니다. 예측 모델은 [docs/model.md](docs/model.md)를 참고하세요.
+API는 Python 3.14 환경에서 실행하고, TFT는 별도 Python 3.11 프로세스(`ops/tft_worker.py`)에서 CPU로 추론합니다.
 
 ## 로컬 실행
 
@@ -71,13 +70,7 @@ npm run mobile:check
 .model-venv/bin/python -m unittest discover -s ml/tests -p test_merchant_tft.py
 ```
 
-GitHub Actions가 PR마다 API·웹·ML 검사와 Android·iOS 빌드를 실행하고, `main`에 병합되면 서버에 배포합니다. 자세한 내용은 [docs/deployment.md](docs/deployment.md)를 참고하세요.
-
-## 문서
-
-- [운영 안내](docs/operations.md): 운영자·점주·직원 흐름, 권한, 자료 양식, AI 연결
-- [예측 모델](docs/model.md): 입력과 출력, 학습 자료, 검증 결과, 재현 방법
-- [배포](docs/deployment.md): 서버 구성, 자동 배포, 복구, 모바일 앱 빌드
+GitHub Actions가 PR마다 API·웹·ML 검사와 Android·iOS 빌드를 실행합니다.
 
 ## 자료와 라이선스
 
